@@ -1,0 +1,45 @@
+{
+  "name": "raai-web",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Raa'i (\u0631\u0627\u0639\u064a) web frontend monorepo \u2014 single app: Vet, Farm, Research, Admin workspaces",
+  "packageManager": "npm@12.0.2",
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @raai/web",
+    "build": "turbo run build",
+    "build:npm": "npm run build --workspaces --if-present",
+    "lint": "turbo run lint && node scripts/check-tailwind-syntax.mjs",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "e2e": "npm run build:e2e -w @raai/web && npm run e2e -w @raai/web",
+    "verify:css": "npm run build:e2e -w @raai/web && node scripts/verify-css-build.mjs apps/web/dist/assets",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run verify:css && npm run verify:prod && npm run e2e",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md,css}\"",
+    "verify:prod": "npm run build -w @raai/web -- --outDir dist-prod --emptyOutDir && node scripts/verify-prod-bundle.mjs apps/web/dist-prod",
+    "build:demo": "npm run build -w @raai/web -- --mode demo"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "turbo": "^2.0.9",
+    "@typescript-eslint/eslint-plugin": "^8.71.1",
+    "@typescript-eslint/parser": "^8.71.1"
+  },
+  "msw": {
+    "workerDirectory": [
+      "apps/web/public"
+    ]
+  },
+  "allowScripts": {
+    "msw@2.15.0": true
+  }
+}

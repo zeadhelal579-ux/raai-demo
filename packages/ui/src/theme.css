@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/*
+ * Raai design tokens. Single source of truth for every workspace in apps/web.
+ * Values were sampled from the original Raai dark screens (see spec section 5).
+ * RULES FOR EDITING THIS FILE
+ *  1. Never write an apostrophe anywhere in this file, including comments.
+ *  2. Never write an asterisk directly followed by a slash inside a comment.
+ *  3. Add new colors only here, never as hex values inside components.
+ */
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #060a11;
+  --color-surface: #0d141e;
+  --color-raised: #151e2a;
+  --color-sunken: #0a0f18;
+  --color-control: #101a29;
+  --color-control-hover: #1e2836;
+  --color-shimmer: #1c2735;
+
+  /* Lines */
+  --color-line: #17202f;
+  --color-line-strong: #223047;
+  --color-field: #52647e;
+
+  /* Text */
+  --color-fg: #eef5f1;
+  --color-fg-muted: #93a3ab;
+  --color-fg-subtle: #7b8a92;
+
+  /* Brand and status */
+  --color-primary: #00e676;
+  --color-primary-hover: #2eeb8f;
+  --color-primary-active: #00c464;
+  --color-primary-fg: #04150c;
+  --color-warning: #f6b34b;
+  --color-danger: #ff5c77;
+  --color-danger-solid: #d12c4a;
+  --color-info: #7cc0ff;
+  --color-orange: #ff6229;
+  --color-orange-fg: #1c0b04;
+
+  /* Activity palette (charts, timelines, chips) */
+  --color-act-eating: #b8e63a;
+  --color-act-drinking: #4cc3ff;
+  --color-act-standing: #7f8cff;
+  --color-act-walking: #2ee6c5;
+  --color-act-lying: #c58cff;
+  --color-act-sleeping: #4f6bd8;
+  --color-act-unknown: #6b7785;
+
+  /* Type */
+  --font-sans:
+    "Inter Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Shape */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+
+  /* Elevation */
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --animate-page-in: page-in 200ms var(--ease-standard) both;
+  --animate-fade-in: fade-in 150ms var(--ease-standard) both;
+  --animate-dialog-in: dialog-in 200ms var(--ease-standard) both;
+  --animate-toast-in: toast-in 220ms var(--ease-standard) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html[lang="ar"] {
+    --font-sans:
+      "Cairo Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image: radial-gradient(
+      1100px 520px at 12% -8%,
+      rgba(0, 230, 118, 0.09),
+      transparent 65%
+    );
+    background-repeat: no-repeat;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(0, 230, 118, 0.35);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    color: var(--color-fg);
+    background-color: var(--color-sunken);
+    color-scheme: dark;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-fg-subtle);
+    opacity: 1;
+  }
+
+  * {
+    scrollbar-color: var(--color-line-strong) transparent;
+    scrollbar-width: thin;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Print: same tokens, light values. Components need no print-specific colors. */
+  @media print {
+    :root {
+      color-scheme: light;
+      --color-canvas: #ffffff;
+      --color-surface: #ffffff;
+      --color-raised: #f3f5f7;
+      --color-sunken: #ffffff;
+      --color-control: #f3f5f7;
+      --color-line: #d5dbe1;
+      --color-line-strong: #b8c1ca;
+      --color-field: #8a97a5;
+      --color-fg: #10161c;
+      --color-fg-muted: #43505c;
+      --color-fg-subtle: #5b6976;
+      --color-primary: #0a7a3f;
+      --color-warning: #8a5a00;
+      --color-danger: #b3172f;
+    }
+    body {
+      background-image: none;
+    }
+  }
+}

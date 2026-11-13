@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`format.ts > formats date-times in both locales, 24-hour clock 1`] = `"20 Sept 2026, 21:00"`;
+
+exports[`format.ts > formats date-times in both locales, 24-hour clock 2`] = `"20 سبتمبر 2026، 21:00"`;
+
+exports[`format.ts > formats dates in both locales with Latin digits 1`] = `"20 Sept 2026"`;
+
+exports[`format.ts > formats dates in both locales with Latin digits 2`] = `"20 سبتمبر 2026"`;
+
+exports[`format.ts > formats relative time in both locales 1`] = `"in 12 min"`;
+
+exports[`format.ts > formats relative time in both locales 2`] = `"خلال 12 دقيقة"`;

@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-prod/
+.turbo/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+playwright.sandbox.config.ts
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Keep public templates and fixed development/E2E settings.
+.env
+.env.*
+!.env.example
+!.env.development
+!.env.e2e
+!.env.cloud

@@ -1,0 +1,238 @@
+{
+  "_comment": "Seed data for the MOCK detection overlays. clips.V2 comes from the reference screenshot S16 (frame 46 of 291); coordinates are video pixels. Every bbox array in this file (referenceBBoxPx, bboxKeyframes[].bboxPx, bboxPx) is [xmin, ymin, xmax, ymax] -- the format the extraction script naturally produces. Detection.bbox (Appendix B of the spec) is [x, y, width, height]: convert with x = xmin, y = ymin, width = xmax - xmin, height = ymax - ymin before constructing a Detection. bbox keyframes are hand-estimated and APPROXIMATE. Replace with real model output when available and keep the same shape.",
+  "clips": {
+    "V2": {
+      "_comment": "Seed pose for the MOCK overlay of V2-cow-standing-grazing.mp4. Extracted from the reference screenshot S16 (frame 46 of 291). Coordinates are in video pixel space (1280x720). referenceBBoxPx and every bboxKeyframes[].bboxPx are [xmin, ymin, xmax, ymax] -- convert to [x, y, width, height] for Detection.bbox. keypointsPx are absolute [x, y]; keypointsNorm are [x, y] normalized to referenceBBoxPx (0 to 1 within the box) for reuse against any interpolated box. bboxKeyframes are hand-estimated from four frames and are APPROXIMATE. Replace this file with real model output when available; keep the same shape.",
+      "video": {
+        "file": "V2-cow-standing-grazing.mp4",
+        "width": 1280,
+        "height": 720,
+        "fps": 29.97,
+        "frames": 291,
+        "durationSec": 9.7097
+      },
+      "referenceFrame": 46,
+      "referenceBBoxPx": [
+        303,
+        98,
+        847,
+        472
+      ],
+      "keypointOrder": [
+        "wither",
+        "f_girth_top",
+        "r_girth_top",
+        "height_top",
+        "pinbone",
+        "shoulder",
+        "f_girth_bot",
+        "r_girth_bot",
+        "height_bot"
+      ],
+      "keypointLabels": {
+        "wither": "Wither",
+        "f_girth_top": "F.Girth Top",
+        "r_girth_top": "R.Girth Top",
+        "height_top": "Height Top",
+        "pinbone": "Pinbone",
+        "shoulder": "Shoulder",
+        "f_girth_bot": "F.Girth Bot",
+        "r_girth_bot": "R.Girth Bot",
+        "height_bot": "Height Bot"
+      },
+      "keypointColors": {
+        "wither": "#ffff00",
+        "f_girth_top": "#00ff00",
+        "f_girth_bot": "#00ff00",
+        "r_girth_top": "#00ffff",
+        "r_girth_bot": "#00ffff",
+        "height_top": "#ff0000",
+        "height_bot": "#ff0000",
+        "pinbone": "#ff00ff",
+        "shoulder": "#ffa500"
+      },
+      "keypointsPx": {
+        "wither": [
+          469,
+          130
+        ],
+        "f_girth_top": [
+          535,
+          132
+        ],
+        "r_girth_top": [
+          674,
+          127
+        ],
+        "height_top": [
+          706,
+          119
+        ],
+        "pinbone": [
+          778,
+          174
+        ],
+        "shoulder": [
+          459,
+          244
+        ],
+        "f_girth_bot": [
+          535,
+          304
+        ],
+        "r_girth_bot": [
+          676,
+          288
+        ],
+        "height_bot": [
+          707,
+          439
+        ]
+      },
+      "keypointsNorm": {
+        "wither": [
+          0.3051,
+          0.0856
+        ],
+        "f_girth_top": [
+          0.4265,
+          0.0909
+        ],
+        "r_girth_top": [
+          0.682,
+          0.0775
+        ],
+        "height_top": [
+          0.7408,
+          0.0561
+        ],
+        "pinbone": [
+          0.8732,
+          0.2032
+        ],
+        "shoulder": [
+          0.2868,
+          0.3904
+        ],
+        "f_girth_bot": [
+          0.4265,
+          0.5508
+        ],
+        "r_girth_bot": [
+          0.6857,
+          0.508
+        ],
+        "height_bot": [
+          0.7426,
+          0.9118
+        ]
+      },
+      "keypointConfidence": {
+        "wither": 0.96,
+        "f_girth_top": 1.0,
+        "r_girth_top": 1.0,
+        "height_top": 0.99,
+        "pinbone": 1.0,
+        "shoulder": 0.97,
+        "f_girth_bot": 1.0,
+        "r_girth_bot": 1.0,
+        "height_bot": 0.98
+      },
+      "referenceReadout": {
+        "posture": "STANDING",
+        "weightKg": 176.8,
+        "depthM": 2.57,
+        "distanceM": 2.57,
+        "poseConf": 0.985,
+        "segConf": 0.94,
+        "trackState": "tracking"
+      },
+      "bboxKeyframes": [
+        {
+          "t": 0.1,
+          "bboxPx": [
+            330,
+            90,
+            745,
+            486
+          ]
+        },
+        {
+          "t": 1.5,
+          "bboxPx": [
+            303,
+            98,
+            847,
+            472
+          ]
+        },
+        {
+          "t": 3.2,
+          "bboxPx": [
+            320,
+            106,
+            770,
+            470
+          ]
+        },
+        {
+          "t": 6.5,
+          "bboxPx": [
+            280,
+            90,
+            744,
+            480
+          ]
+        },
+        {
+          "t": 9.5,
+          "bboxPx": [
+            320,
+            76,
+            804,
+            480
+          ]
+        }
+      ],
+      "generation": {
+        "weightNoiseKgSigma": 0.6,
+        "weightSmoothing": "exponential, alpha 0.15",
+        "keypointJitterPxSigma": 1.2,
+        "prngSeed": 20260921
+      }
+    },
+    "V1": {
+      "_comment": "Seed for the MOCK overlay of V1-cow-lying.mp4. Lying cow: no weight estimate, pose not reliable, so no keypoints. bboxPx is [xmin, ymin, xmax, ymax] -- convert to [x, y, width, height] for Detection.bbox. Hand-estimated from the poster frame at 2 s; APPROXIMATE.",
+      "video": {
+        "file": "V1-cow-lying.mp4",
+        "width": 480,
+        "height": 270,
+        "fps": 29.97,
+        "frames": 601,
+        "durationSec": 20.0533
+      },
+      "bboxPx": [
+        112,
+        55,
+        425,
+        181
+      ],
+      "readout": {
+        "posture": "LYING",
+        "activity": "lying",
+        "weightKg": null,
+        "weightRejectedReason": "not_standing",
+        "poseConf": 0.41,
+        "segConf": 0.9,
+        "depthM": null,
+        "distanceM": null,
+        "trackState": "tracking"
+      },
+      "keypoints": [],
+      "generation": {
+        "bboxJitterPxSigma": 0.8,
+        "prngSeed": 20260922
+      }
+    }
+  }
+}

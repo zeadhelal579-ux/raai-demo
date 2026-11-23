@@ -35,11 +35,13 @@ function ResourceBar({
   label,
   text,
 }: {
-  pct: number;
+  pct?: number;
   label: string;
   text?: string;
 }) {
   const f = useFormat();
+  const { t } = useTranslation();
+  if (pct === undefined) return <span aria-label={t("common.noData")}>—</span>;
   const fill =
     pct >= DANGER_PCT
       ? "bg-danger"
@@ -135,8 +137,14 @@ export default function DevicesPage() {
   const issues = cams.filter((c) => c.status !== "online");
   const storageWarnings = srvs.filter(
     (s) =>
-      s.diskTotalGb > 0 && (s.diskUsedGb / s.diskTotalGb) * 100 >= WARN_PCT,
+      s.diskTotalGb !== undefined &&
+      s.diskUsedGb !== undefined &&
+      s.diskTotalGb > 0 &&
+      (s.diskUsedGb / s.diskTotalGb) * 100 >= WARN_PCT,
   ).length;
+  const missingStorage = srvs.some(
+    (s) => s.diskTotalGb === undefined || s.diskUsedGb === undefined,
+  );
   const serverName = (id?: string) =>
     srvs.find((s) => s.id === id)?.name ?? "—";
   const reportFor = (camera: CameraInfo) =>
@@ -211,9 +219,12 @@ export default function DevicesPage() {
       render: (s) => (
         <span className="flex items-center gap-2">
           <span className="font-mono text-sm font-medium">{s.name}</span>
-          <Badge tone="neutral">
-            {t("devices.tierLabel", { n: s.hardwareTier.replace(/\D/g, "") })}
-          </Badge>
+          {s.simulated && <Badge tone="info">{t("devices.demoReading")}</Badge>}
+          {s.hardwareTier && (
+            <Badge tone="neutral">
+              {t("devices.tierLabel", { n: s.hardwareTier.replace(/\D/g, "") })}
+            </Badge>
+          )}
         </span>
       ),
     },
@@ -246,45 +257,63 @@ export default function DevicesPage() {
       key: "temp",
       header: t("devices.col.temperature"),
       numeric: true,
-      render: (s) => (
-        <span
-          className={cn(
-            "whitespace-nowrap font-mono tabular-nums",
-            s.temperatureC >= HOT_C ? "text-warning" : "text-fg",
-          )}
-        >
-          {f.number(s.temperatureC)} °C
-        </span>
-      ),
+      render: (s) =>
+        s.temperatureC === undefined ? (
+          <span aria-label={t("common.noData")}>—</span>
+        ) : (
+          <span
+            className={cn(
+              "whitespace-nowrap font-mono tabular-nums",
+              s.temperatureC >= HOT_C ? "text-warning" : "text-fg",
+            )}
+          >
+            {f.number(s.temperatureC)} °C
+          </span>
+        ),
     },
     {
       key: "storage",
       header: t("devices.col.storage"),
-      render: (s) => (
-        <ResourceBar
-          pct={s.diskTotalGb ? (s.diskUsedGb / s.diskTotalGb) * 100 : 0}
-          label={t("devices.col.storage")}
-          text={t("devices.storageValue", {
-            used: f.number(s.diskUsedGb),
-            total: f.number(s.diskTotalGb),
-          })}
-        />
-      ),
+      render: (s) =>
+        s.diskTotalGb === undefined || s.diskUsedGb === undefined ? (
+          <span aria-label={t("common.noData")}>—</span>
+        ) : (
+          <ResourceBar
+            pct={s.diskTotalGb ? (s.diskUsedGb / s.diskTotalGb) * 100 : 0}
+            label={t("devices.col.storage")}
+            text={t("devices.storageValue", {
+              used: f.number(s.diskUsedGb),
+              total: f.number(s.diskTotalGb),
+            })}
+          />
+        ),
     },
     {
       key: "lag",
       header: t("devices.col.syncLag"),
       numeric: true,
-      render: (s) => (
-        <span className="whitespace-nowrap font-mono tabular-nums">
-          {t("units.minutesOnly", { m: f.number(s.syncLagMinutes) })}
-        </span>
-      ),
+      render: (s) =>
+        s.syncLagMinutes === undefined ? (
+          <span aria-label={t("common.noData")}>—</span>
+        ) : (
+          <span className="whitespace-nowrap font-mono tabular-nums">
+            {t("units.minutesOnly", { m: f.number(s.syncLagMinutes) })}
+          </span>
+        ),
     },
     {
       key: "version",
       header: t("devices.col.version"),
-      render: (s) => <span className="font-mono text-sm">{s.version}</span>,
+      render: (s) => (
+        <span className="font-mono text-sm">{s.version ?? "—"}</span>
+      ),
+    },
+    {
+      key: "reading",
+      header: t("devices.col.readingAt"),
+      render: (s) => (
+        <TimeValue value={s.telemetryCapturedAt} className="text-fg-muted" />
+      ),
     },
     {
       key: "seen",
@@ -378,8 +407,18 @@ export default function DevicesPage() {
           />
           <StatCard
             label={t("devices.stat.storage")}
-            value={servers.data ? f.number(storageWarnings) : undefined}
-            tone={storageWarnings > 0 ? "warn" : "ok"}
+            value={
+              servers.data && !missingStorage
+                ? f.number(storageWarnings)
+                : undefined
+            }
+            tone={
+              !servers.data || missingStorage
+                ? "neutral"
+                : storageWarnings > 0
+                  ? "warn"
+                  : "ok"
+            }
             isLoading={servers.isPending}
             missingLabel={t("common.noData")}
           />

@@ -550,17 +550,19 @@ export interface ServerInfo {
   id: string;
   farmId: string;
   name: string;
-  hardwareTier: HardwareTier;
+  hardwareTier?: HardwareTier;
   status: DeviceStatus;
-  cpuPct: number;
-  ramPct: number;
+  cpuPct?: number;
+  ramPct?: number;
   gpuPct?: number;
-  temperatureC: number;
-  diskUsedGb: number;
-  diskTotalGb: number;
-  syncLagMinutes: number;
-  version: string;
-  lastSeen: string;
+  temperatureC?: number;
+  diskUsedGb?: number;
+  diskTotalGb?: number;
+  syncLagMinutes?: number;
+  version?: string;
+  lastSeen?: string;
+  telemetryCapturedAt?: string;
+  simulated?: boolean;
 }
 
 // --- Screen: recorded clips, live sources, per-frame overlay -----------------

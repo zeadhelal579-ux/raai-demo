@@ -205,6 +205,7 @@
     },
     "camerasTable": "Cameras",
     "serversTable": "Servers",
+    "demoReading": "Demo reading",
     "openInScreen": "Open in Screen",
     "col": {
       "camera": "Camera",
@@ -217,6 +218,7 @@
       "temperature": "Temperature",
       "storage": "Storage",
       "syncLag": "Sync lag",
+      "readingAt": "Reading captured",
       "version": "Version",
       "lastSeen": "Last seen"
     },

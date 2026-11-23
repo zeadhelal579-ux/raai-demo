@@ -14,9 +14,14 @@ export interface RegisterDeviceResponse extends EdgeDevice {
 
 export interface DeviceTelemetryPoint {
   timestamp: string;
-  cpuUsage: number;
-  ramUsage: number;
-  temperature: number;
+  simulated?: boolean;
+  receivedAt?: string;
+  cpuUsage?: number;
+  ramUsage?: number;
+  temperature?: number;
+  gpuUsage?: number;
+  diskUsedGb?: number;
+  diskTotalGb?: number;
 }
 
 /** POST /api/v1/devices/register — generates API key, doc 01 §6 */

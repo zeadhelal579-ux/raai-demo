@@ -350,6 +350,8 @@ export interface ApiError {
 
 export type Sex = "female" | "male";
 export type HealthStatus = "healthy" | "suspected" | "sick";
+/** A measurement alone does not establish an animal's clinical health. */
+export type CowHealthStatus = HealthStatus | "unknown";
 
 /** Replaces the bare `Animal` shape wherever the UI needs more than an id. */
 export interface Cow extends Animal {
@@ -361,7 +363,7 @@ export interface Cow extends Animal {
   penName?: string;
   currentWeightKg?: number;
   weightChange7dPct?: number;
-  healthStatus: HealthStatus;
+  healthStatus: CowHealthStatus;
   lastSeenAt?: string;
   lastSeenCameraId?: string;
   /** ⚠ PROPOSED (P4): today's minutes per activity, for the Cows list's stacked "Today" bar (spec §7.6.3). */

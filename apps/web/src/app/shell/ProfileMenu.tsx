@@ -60,8 +60,8 @@ export function ProfileMenu() {
 
   if (!user) return null;
 
-  function signOut() {
-    logOutEverywhere();
+  async function signOut() {
+    await logOutEverywhere();
     navigate("/login", { replace: true });
   }
 

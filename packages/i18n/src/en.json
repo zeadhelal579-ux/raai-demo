@@ -649,6 +649,7 @@
     "sick": "Sick"
   },
   "status": {
+    "unknown": "Unassessed",
     "healthy": "Healthy",
     "suspected": "Suspected",
     "sick": "Sick",

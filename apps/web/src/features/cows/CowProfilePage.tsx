@@ -57,8 +57,14 @@ function pctChange(
   series: GrowthCurvePoint[],
   daysAgo: number,
 ): number | undefined {
-  const now = series.at(-1)?.weightKg;
-  const then = series.at(-1 - daysAgo)?.weightKg;
+  const latest = series.at(-1);
+  if (!latest) return undefined;
+  const cutoff = Date.parse(`${latest.date}T00:00:00Z`) - daysAgo * 86_400_000;
+  const now = latest.weightKg;
+  // Real observation series can skip days; array positions are not calendar days.
+  const then = series.findLast(
+    (point) => Date.parse(`${point.date}T00:00:00Z`) <= cutoff,
+  )?.weightKg;
   if (now === undefined || then === undefined || then === 0) return undefined;
   return ((now - then) / then) * 100;
 }

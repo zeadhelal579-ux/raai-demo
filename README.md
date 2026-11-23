@@ -79,6 +79,19 @@ Useful URLs while developing: `?lang=ar` (Arabic, RTL) · `?mockError=<resource>
 To use a real backend: set `VITE_ENABLE_MOCKS=false` and `VITE_CLOUD_API_URL` in
 `apps/web/.env.development.local` (gitignored) or `.env.production`. `.env.cloud` is a template.
 
+### First real backend flow
+
+The companion `Raa-i_project` backend now supports real login/profile, farm selection, animal list/detail, measured history, and growth curves. Its `docs/WEB_INTEGRATION.md` gives the setup and current limits. Real cows can be `unknown` (shown as Unassessed); mock clinical summaries retain their existing meaning.
+
+For the live browser check, run API + Vite with mocks disabled, seed the backend example user, then opt in from this repository root:
+
+```sh
+RAAI_LIVE_USER_FILE=../Raa-i_project/.local/example-user.json \
+npx playwright test --config apps/web/playwright.live.config.ts
+```
+
+The live test does not run in the normal mock suite. Other demo features still require backend services; disabling mocks does not make the whole application complete.
+
 ## Scripts (run from the repository root)
 
 | Script | What it does |

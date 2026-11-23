@@ -14,7 +14,7 @@ import {
 } from "@raai/ui";
 import type { DataTableColumn } from "@raai/ui";
 import { getCows } from "@raai/api-client";
-import type { Cow, HealthStatus } from "@raai/types";
+import type { Cow, CowHealthStatus } from "@raai/types";
 import { apiClient } from "../../app/data/apiClient";
 import { qk } from "../../app/data/queryKeys";
 import { QueryState } from "../../app/data/QueryState";
@@ -88,7 +88,7 @@ export default function CowsPage() {
     SORTS.includes(values.sort as Sort) ? values.sort : "attention"
   ) as Sort;
   const page = Math.max(1, Number(values.page) || 1);
-  const status = values.status as HealthStatus | "";
+  const status = values.status as CowHealthStatus | "";
 
   const [search, setSearch] = useState(values.q);
   useEffect(() => setSearch(values.q), [values.q]);
@@ -263,6 +263,7 @@ export default function CowsPage() {
             >
               <option value="">{t("vitals.allHealth")}</option>
               <option value="healthy">{t("status.healthy")}</option>
+              <option value="unknown">{t("status.unknown")}</option>
               <option value="suspected">{t("status.suspected")}</option>
               <option value="sick">{t("status.sick")}</option>
             </Select>

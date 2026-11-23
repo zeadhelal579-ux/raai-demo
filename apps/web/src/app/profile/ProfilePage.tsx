@@ -314,8 +314,8 @@ export function ProfilePage() {
     queryFn: () => getMe(apiClient),
   });
 
-  function signOut() {
-    logOutEverywhere();
+  async function signOut() {
+    await logOutEverywhere();
     navigate("/login", { replace: true });
   }
 

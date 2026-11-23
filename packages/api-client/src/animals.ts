@@ -4,7 +4,7 @@ import type {
   CowTimelineEvent,
   DailyActivity,
   GrowthCurvePoint,
-  HealthStatus,
+  CowHealthStatus,
   PaginatedResponse,
   Prediction,
 } from "@raai/types";
@@ -14,7 +14,7 @@ export type CowSort = "attention" | "tag" | "weight" | "age" | "lastSeen";
 export interface CowFilters {
   farmId: string;
   q?: string;
-  status?: HealthStatus;
+  status?: CowHealthStatus;
   breed?: string;
   sort?: CowSort;
   page?: number;

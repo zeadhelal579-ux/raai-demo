@@ -261,10 +261,11 @@ function healthOf(cowId: string): HealthStatus {
   return activeAlertFor(cowId)?.level ?? "healthy";
 }
 
-const HEALTH_RANK: Record<HealthStatus, number> = {
+const HEALTH_RANK: Record<Cow["healthStatus"], number> = {
   sick: 0,
   suspected: 1,
   healthy: 2,
+  unknown: 3,
 };
 
 function toCow(c: MockCow): Cow {

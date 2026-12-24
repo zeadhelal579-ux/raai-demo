@@ -988,10 +988,19 @@
         "create": "User created",
         "deactivate": "User deactivated",
         "activate": "User reactivated",
-        "farm_access": "Farm access changed"
+        "farm_access": "Farm access changed",
+        "password_change": "Password changed"
+      },
+      "farm": {
+        "create": "Farm created",
+        "update": "Farm updated"
+      },
+      "animal": {
+        "note_add": "Cow note added"
       },
       "device": {
         "register": "Device registered",
+        "rotate_key": "Device credentials rotated",
         "revoke_key": "API key revoked"
       },
       "camera": {

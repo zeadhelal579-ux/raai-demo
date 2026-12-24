@@ -87,8 +87,16 @@ describe("i18n key families built at run time", () => {
       "yes",
       "no",
     ],
-    "audit.actions.user": ["create", "deactivate", "activate", "farm_access"],
-    "audit.actions.device": ["register", "revoke_key"],
+    "audit.actions.user": [
+      "create",
+      "deactivate",
+      "activate",
+      "farm_access",
+      "password_change",
+    ],
+    "audit.actions.farm": ["create", "update"],
+    "audit.actions.animal": ["note_add"],
+    "audit.actions.device": ["register", "rotate_key", "revoke_key"],
     "audit.actions.camera": ["update"],
     "audit.actions.model": ["promote"],
   };

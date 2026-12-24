@@ -309,14 +309,14 @@ function HistoryTab({ cowId }: { cowId: string }) {
     queryKey: qk.timeline(cowId),
     queryFn: () => getCowTimeline(apiClient, cowId, 50),
   });
+  const isHistoryEvent = (e: CowTimelineEvent) =>
+    e.kind === "alert" || e.kind === "assessment" || e.kind === "weighing";
   return (
     <Card className="p-5">
       <QueryState
         query={timeline}
         skeleton={<Skeleton className="h-48 w-full" />}
-        isEmpty={(events) =>
-          !events.some((e) => e.kind === "alert" || e.kind === "assessment")
-        }
+        isEmpty={(events) => !events.some(isHistoryEvent)}
         empty={
           <EmptyState
             icon={CircleCheck}
@@ -327,34 +327,37 @@ function HistoryTab({ cowId }: { cowId: string }) {
       >
         {(events) => (
           <ol className="flex flex-col gap-4 border-s border-line ps-5">
-            {events
-              .filter((e) => e.kind === "alert" || e.kind === "assessment")
-              .map((e) => (
-                <li key={e.id} className="relative">
-                  <span
-                    className={`absolute -start-[1.65rem] top-1.5 size-2.5 rounded-full ${e.kind === "alert" ? "bg-warning" : "bg-primary"}`}
-                    aria-hidden="true"
-                  />
-                  <p className="text-xs text-fg-muted">
-                    {t(`cows.timelineKind.${e.kind}`)} ·{" "}
-                    <TimeValue value={e.occurredAt} />
-                    {e.authorName &&
-                      ` · ${t("cows.by", { name: e.authorName })}`}
-                  </p>
-                  <p className="text-sm font-medium text-fg">{e.title}</p>
-                  {e.description && (
-                    <p className="text-sm text-fg-muted">{e.description}</p>
-                  )}
-                  {e.reportId && (
-                    <Link
-                      to={paths.report(e.reportId)}
-                      className="text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      {t("dashboard.viewReport")}
-                    </Link>
-                  )}
-                </li>
-              ))}
+            {events.filter(isHistoryEvent).map((e) => (
+              <li key={e.id} className="relative">
+                <span
+                  className={`absolute -start-[1.65rem] top-1.5 size-2.5 rounded-full ${
+                    e.kind === "alert"
+                      ? "bg-warning"
+                      : e.kind === "assessment"
+                        ? "bg-primary"
+                        : "bg-fg-subtle"
+                  }`}
+                  aria-hidden="true"
+                />
+                <p className="text-xs text-fg-muted">
+                  {t(`cows.timelineKind.${e.kind}`)} ·{" "}
+                  <TimeValue value={e.occurredAt} />
+                  {e.authorName && ` · ${t("cows.by", { name: e.authorName })}`}
+                </p>
+                <p className="text-sm font-medium text-fg">{e.title}</p>
+                {e.description && (
+                  <p className="text-sm text-fg-muted">{e.description}</p>
+                )}
+                {e.reportId && (
+                  <Link
+                    to={paths.report(e.reportId)}
+                    className="text-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    {t("dashboard.viewReport")}
+                  </Link>
+                )}
+              </li>
+            ))}
           </ol>
         )}
       </QueryState>
@@ -370,8 +373,8 @@ function NotesTab({ cow }: { cow: Cow }) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string>();
   const timeline = useQuery({
-    queryKey: qk.timeline(cow.id),
-    queryFn: () => getCowTimeline(apiClient, cow.id, 50),
+    queryKey: [...qk.timeline(cow.id), "note"],
+    queryFn: () => getCowTimeline(apiClient, cow.id, 50, "note"),
   });
 
   const add = useMutation({

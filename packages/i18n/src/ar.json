@@ -846,7 +846,8 @@
     "historyEmptyBody": "ستظهر هنا تنبيهات هذه البقرة وقرارات الطبيب البيطري.",
     "timelineKind": {
       "alert": "تنبيه",
-      "assessment": "قرار الطبيب"
+      "assessment": "قرار الطبيب",
+      "weighing": "قياس وزن"
     },
     "noteLabel": "ملاحظة جديدة",
     "addNote": "إضافة ملاحظة",

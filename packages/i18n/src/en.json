@@ -846,7 +846,8 @@
     "historyEmptyBody": "Alerts and vet decisions for this cow will appear here.",
     "timelineKind": {
       "alert": "Alert",
-      "assessment": "Vet decision"
+      "assessment": "Vet decision",
+      "weighing": "Weighing"
     },
     "noteLabel": "New note",
     "addNote": "Add note",

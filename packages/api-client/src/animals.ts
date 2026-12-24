@@ -2,6 +2,7 @@ import type { AxiosInstance } from "axios";
 import type {
   Cow,
   CowTimelineEvent,
+  CowTimelineEventKind,
   DailyActivity,
   GrowthCurvePoint,
   CowHealthStatus,
@@ -83,10 +84,11 @@ export async function getCowTimeline(
   client: AxiosInstance,
   animalId: string,
   limit = 50,
+  kind?: CowTimelineEventKind,
 ): Promise<CowTimelineEvent[]> {
   const { data } = await client.get<CowTimelineEvent[]>(
     `/api/v1/animals/${animalId}/timeline`,
-    { params: { limit } },
+    { params: kind ? { limit, kind } : { limit } },
   );
   return data;
 }

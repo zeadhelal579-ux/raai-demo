@@ -122,33 +122,39 @@ function Context({ detail }: { detail: HealthAlertDetail }) {
         <p className="mb-2 text-sm text-fg-muted">
           {t("alerts.activityLast3")}
         </p>
-        <ul className="flex flex-col gap-2">
-          {detail.recentActivity.map((day) => (
-            <li
-              key={day.date}
-              className="grid grid-cols-[5.5rem_1fr] items-center gap-3 text-xs"
-            >
-              <span className="text-fg-muted tabular-nums">
-                {f.date(day.date)}
-              </span>
-              <ActivityBar
-                minutes={Object.fromEntries(
-                  day.activities.map((a) => [a.key, a.minutes]),
-                )}
-              />
-            </li>
-          ))}
-        </ul>
-        <ActivityLegend className="mt-2" />
-        <p className="sr-only">
-          {detail.recentActivity
-            .flatMap((d) => d.activities)
-            .map(
-              (a) =>
-                `${t(`activity.${a.key}`)} ${formatHoursMinutes(a.minutes)}`,
-            )
-            .join(", ")}
-        </p>
+        {detail.recentActivity.length === 0 ? (
+          <p className="text-sm text-fg-muted">{t("common.noData")}</p>
+        ) : (
+          <>
+            <ul className="flex flex-col gap-2">
+              {detail.recentActivity.map((day) => (
+                <li
+                  key={day.date}
+                  className="grid grid-cols-[5.5rem_1fr] items-center gap-3 text-xs"
+                >
+                  <span className="text-fg-muted tabular-nums">
+                    {f.date(day.date)}
+                  </span>
+                  <ActivityBar
+                    minutes={Object.fromEntries(
+                      day.activities.map((a) => [a.key, a.minutes]),
+                    )}
+                  />
+                </li>
+              ))}
+            </ul>
+            <ActivityLegend className="mt-2" />
+            <p className="sr-only">
+              {detail.recentActivity
+                .flatMap((d) => d.activities)
+                .map(
+                  (a) =>
+                    `${t(`activity.${a.key}`)} ${formatHoursMinutes(a.minutes)}`,
+                )
+                .join(", ")}
+            </p>
+          </>
+        )}
       </div>
     </section>
   );

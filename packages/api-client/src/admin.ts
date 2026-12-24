@@ -17,6 +17,12 @@ export interface CreateUserRequest {
   fullName: string;
   email: string;
   role: Role;
+  password?: string;
+}
+
+export interface CreateUserResponse extends User {
+  /** Shown once when the server generates an initial password. */
+  temporaryPassword?: string;
 }
 
 /** GET /api/v1/admin/users ⚠ PROPOSED */
@@ -29,8 +35,8 @@ export async function getAdminUsers(client: AxiosInstance): Promise<User[]> {
 export async function createAdminUser(
   client: AxiosInstance,
   body: CreateUserRequest,
-): Promise<User> {
-  const { data } = await client.post<User>("/api/v1/admin/users", body);
+): Promise<CreateUserResponse> {
+  const { data } = await client.post<CreateUserResponse>("/api/v1/admin/users", body);
   return data;
 }
 

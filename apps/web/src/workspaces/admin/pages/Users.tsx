@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { isAxiosError } from "axios";
 import { useTranslation } from "react-i18next";
-import { Ellipsis, UserPlus, Users } from "lucide-react";
+import { Check, Copy, Ellipsis, UserPlus, Users } from "lucide-react";
 import {
   Badge,
   Button,
@@ -36,6 +36,7 @@ import {
   getUserFarmAccess,
   setUserFarmAccess,
 } from "@raai/api-client";
+import type { CreateUserResponse } from "@raai/api-client";
 import type { Role, User } from "@raai/types";
 import { apiClient } from "../../../app/data/apiClient";
 import { useAdminUsers } from "../../../app/data/queries";
@@ -47,11 +48,88 @@ import { useFormat } from "../../../features/common/useFormat";
 import { useSearchState } from "../../../features/common/useSearchState";
 
 const ROLES: Role[] = ["ADMIN", "VET", "RESEARCHER", "FARMER"];
-/** Only vets and farm users are scoped to farms; admins and researchers see them all by role. */
-const FARM_SCOPED: Role[] = ["VET", "FARMER"];
 const DEFAULTS = { q: "" };
 
 const isActive = (user: User) => user.isActive !== false;
+
+function TemporaryPasswordDialog({
+  created,
+  onClose,
+}: {
+  created: CreateUserResponse | null;
+  onClose: () => void;
+}) {
+  const { t } = useTranslation();
+  const { pushToast } = useToast();
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    if (!created?.temporaryPassword) return;
+    try {
+      await navigator.clipboard.writeText(created.temporaryPassword);
+      setCopied(true);
+      pushToast({ tone: "success", title: t("admin.users.passwordCopied") });
+    } catch {
+      pushToast({ tone: "danger", title: t("admin.devices.copyFailed") });
+    }
+  }
+
+  const name = created?.fullName ?? created?.email ?? "";
+  return (
+    <Dialog
+      open={Boolean(created?.temporaryPassword)}
+      onOpenChange={(open) => {
+        if (!open) {
+          setCopied(false);
+          onClose();
+        }
+      }}
+    >
+      {created?.temporaryPassword && (
+        <DialogContent
+          title={t("admin.users.tempPasswordTitle", { name })}
+          description={t("admin.users.tempPasswordDescription", { name })}
+          closeLabel={t("common.close")}
+        >
+          <div className="mt-4 flex flex-col gap-3">
+            <div
+              role="group"
+              aria-label={t("admin.users.tempPasswordLabel")}
+              className="flex items-center gap-2 rounded-control border border-field bg-sunken p-2"
+            >
+              <code
+                dir="ltr"
+                className="min-w-0 flex-1 break-all px-1 font-mono text-sm text-fg"
+                data-testid="temporary-password"
+              >
+                {created.temporaryPassword}
+              </code>
+              <Button variant="secondary" size="sm" onClick={copy}>
+                {copied ? (
+                  <Check className="size-4" aria-hidden="true" />
+                ) : (
+                  <Copy className="size-4" aria-hidden="true" />
+                )}
+                {copied ? t("admin.devices.copied") : t("admin.users.copyPassword")}
+              </Button>
+            </div>
+            <p
+              role="note"
+              className="rounded-control border border-warning/45 bg-warning/12 px-3 py-2 text-sm text-warning"
+            >
+              {t("admin.users.tempPasswordWarning")}
+            </p>
+          </div>
+          <DialogFooter className="justify-end">
+            <DialogClose asChild>
+              <Button>{t("admin.devices.keyDone")}</Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      )}
+    </Dialog>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Create user
@@ -60,9 +138,11 @@ const isActive = (user: User) => user.isActive !== false;
 function CreateUserDialog({
   open,
   onOpenChange,
+  onCreated,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onCreated: (user: CreateUserResponse) => void;
 }) {
   const { t } = useTranslation();
   const { pushToast } = useToast();
@@ -100,6 +180,7 @@ function CreateUserDialog({
       void queryClient.invalidateQueries({ queryKey: qk.users() });
       form.reset();
       onOpenChange(false);
+      if (user.temporaryPassword) onCreated(user);
     },
     onError: (error) => {
       if (isAxiosError(error) && error.response?.status === 409) {
@@ -233,7 +314,14 @@ function FarmAccessDialog({
       void queryClient.invalidateQueries({ queryKey: qk.userFarmAccess(userId) });
       onClose();
     },
-    onError: () => pushToast({ tone: "danger", title: t("admin.access.saveFailed") }),
+    onError: (error) =>
+      pushToast({
+        tone: "danger",
+        title:
+          isAxiosError(error) && error.response?.status === 409
+            ? t("admin.access.lastOwnerConflict")
+            : t("admin.access.saveFailed"),
+      }),
   });
 
   const toggle = (farmId: string) =>
@@ -310,6 +398,7 @@ export default function UsersPage() {
   const { values, update } = useSearchState(DEFAULTS);
   const query = useAdminUsers();
   const [creating, setCreating] = useState(false);
+  const [createdWithPassword, setCreatedWithPassword] = useState<CreateUserResponse | null>(null);
   const [accessFor, setAccessFor] = useState<User | null>(null);
   const [deactivating, setDeactivating] = useState<User | null>(null);
 
@@ -419,7 +508,7 @@ export default function UsersPage() {
       header: t("common.actions"),
       render: (u) => {
         const self = me?.email === u.email;
-        const canScope = FARM_SCOPED.includes(u.role);
+        const canScope = true;
         const name = u.fullName ?? u.email;
         const showDeactivate = isActive(u) && !self;
         const showActivate = !isActive(u);
@@ -536,7 +625,15 @@ export default function UsersPage() {
         />
       </div>
 
-      <CreateUserDialog open={creating} onOpenChange={setCreating} />
+      <CreateUserDialog
+        open={creating}
+        onOpenChange={setCreating}
+        onCreated={setCreatedWithPassword}
+      />
+      <TemporaryPasswordDialog
+        created={createdWithPassword}
+        onClose={() => setCreatedWithPassword(null)}
+      />
       <FarmAccessDialog
         key={accessFor?.id ?? "none"}
         user={accessFor}

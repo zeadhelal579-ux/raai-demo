@@ -335,7 +335,13 @@
       "noMatchBody": "Check the spelling, or search by email instead.",
       "emptyTitle": "No users yet",
       "emptyBody": "Create the first user to get started.",
-      "errorTitle": "Couldn't load users"
+      "errorTitle": "Couldn't load users",
+      "tempPasswordTitle": "Initial password for {{name}}",
+      "tempPasswordDescription": "Share this one-time password securely with {{name}} so they can sign in and change it.",
+      "tempPasswordLabel": "Temporary password",
+      "tempPasswordWarning": "You won't be able to see this password again.",
+      "copyPassword": "Copy password",
+      "passwordCopied": "Password copied"
     },
     "access": {
       "title": "Farm access for {{name}}",
@@ -344,6 +350,7 @@
       "save": "Save access",
       "saved": "Farm access updated for {{name}}",
       "saveFailed": "Couldn't update farm access. Try again.",
+      "lastOwnerConflict": "Cannot remove the last owner from a farm.",
       "loadFailed": "Couldn't load this person's farm access."
     },
     "devices": {

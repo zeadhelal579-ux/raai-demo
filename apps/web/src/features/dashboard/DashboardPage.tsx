@@ -77,11 +77,24 @@ export default function DashboardPage() {
           />
           <StatCard
             label={t("dashboard.avgWeightLabel")}
-            value={stats.data ? f.weight(stats.data.avgWeightKg) : undefined}
+            value={
+              stats.data?.avgWeightKg !== undefined
+                ? f.weight(stats.data.avgWeightKg)
+                : undefined
+            }
             isLoading={stats.isPending}
             missingLabel={t("common.noData")}
             footer={
-              statsError ? t("common.errorTitle") : t("dashboard.herdAverage")
+              statsError
+                ? t("common.errorTitle")
+                : stats.data && stats.data.avgWeightKg === undefined
+                  ? t("dashboard.noMeasurements")
+                  : stats.data?.measuredAnimals !== undefined &&
+                      stats.data.measuredAnimals < stats.data.totalAnimals
+                    ? t("dashboard.measuredBasis", {
+                        count: stats.data.measuredAnimals,
+                      })
+                    : t("dashboard.herdAverage")
             }
           />
           <StatCard
@@ -90,13 +103,25 @@ export default function DashboardPage() {
             value={
               pendingCount !== undefined ? f.number(pendingCount) : undefined
             }
-            tone={pendingCount === 0 ? "ok" : anySick ? "danger" : "warn"}
+            tone={
+              pendingCount === undefined
+                ? "neutral"
+                : pendingCount === 0
+                  ? "ok"
+                  : anySick
+                    ? "danger"
+                    : "warn"
+            }
             isLoading={stats.isPending && pending.isPending}
             missingLabel={t("common.noData")}
             footer={
-              pendingCount === 0
-                ? t("dashboard.allClear")
-                : t("dashboard.waitingReview")
+              pendingCount === undefined
+                ? statsError && pending.isError
+                  ? t("common.errorTitle")
+                  : t("dashboard.unassessedAlerts")
+                : pendingCount === 0
+                  ? t("dashboard.allClear")
+                  : t("dashboard.waitingReview")
             }
           >
             <Link to={`${paths.alerts}?status=pending_review`} />

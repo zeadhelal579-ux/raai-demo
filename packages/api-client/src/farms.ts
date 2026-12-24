@@ -3,8 +3,9 @@ import type { Farm, FarmDailyVitals, HealthSummary } from "@raai/types";
 
 export interface DashboardStats {
   totalAnimals: number;
-  avgWeightKg: number;
-  activeAlerts: number;
+  measuredAnimals?: number;
+  avgWeightKg?: number;
+  activeAlerts?: number;
   weightTrend: Array<{ date: string; avgWeightKg: number }>;
   postureSplit: Array<{ posture: string; count: number }>;
 }

@@ -415,6 +415,8 @@ export interface HealthSummary {
   healthy: number;
   suspected: number;
   sick: number;
+  /** Animals without a clinical health assessment yet. */
+  unknown?: number;
 }
 
 export interface FarmVitalsDeviation {

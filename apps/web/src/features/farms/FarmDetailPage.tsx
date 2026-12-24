@@ -146,16 +146,45 @@ export default function FarmDetailPage() {
           />
           <StatCard
             label={t("dashboard.avgWeightLabel")}
-            value={stats.data ? f.weight(stats.data.avgWeightKg) : undefined}
+            value={
+              stats.data?.avgWeightKg !== undefined
+                ? f.weight(stats.data.avgWeightKg)
+                : undefined
+            }
             isLoading={stats.isPending}
             missingLabel={t("common.noData")}
+            footer={
+              stats.data && stats.data.avgWeightKg === undefined
+                ? t("dashboard.noMeasurements")
+                : stats.data?.measuredAnimals !== undefined &&
+                    stats.data.measuredAnimals < stats.data.totalAnimals
+                  ? t("dashboard.measuredBasis", {
+                      count: stats.data.measuredAnimals,
+                    })
+                  : undefined
+            }
           />
           <StatCard
             label={t("dashboard.activeAlertsLabel")}
-            value={stats.data ? f.number(stats.data.activeAlerts) : undefined}
-            tone={stats.data?.activeAlerts ? "warn" : "ok"}
+            value={
+              stats.data?.activeAlerts !== undefined
+                ? f.number(stats.data.activeAlerts)
+                : undefined
+            }
+            tone={
+              stats.data?.activeAlerts === undefined
+                ? "neutral"
+                : stats.data.activeAlerts > 0
+                  ? "warn"
+                  : "ok"
+            }
             isLoading={stats.isPending}
             missingLabel={t("common.noData")}
+            footer={
+              stats.data && stats.data.activeAlerts === undefined
+                ? t("dashboard.unassessedAlerts")
+                : undefined
+            }
           />
           <StatCard
             label={t("farmDetail.camerasOnline")}

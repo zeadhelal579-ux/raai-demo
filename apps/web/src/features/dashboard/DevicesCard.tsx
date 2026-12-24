@@ -59,6 +59,14 @@ export function DevicesCard({ farmId }: { farmId: string }) {
         {(cams) => {
           const issues = cams.filter((c) => c.status !== "online");
           const serverList = servers.data ?? [];
+          const onlineServers = serverList.filter(
+            (s) => s.status === "online",
+          ).length;
+          const anyRegistered = cams.length > 0 || serverList.length > 0;
+          const allOnline =
+            anyRegistered &&
+            issues.length === 0 &&
+            onlineServers === serverList.length;
           return (
             <div className="flex flex-col gap-4">
               <div className="flex gap-3">
@@ -69,16 +77,16 @@ export function DevicesCard({ farmId }: { farmId: string }) {
                 />
                 <Tile
                   label={t("dashboard.servers")}
-                  online={
-                    serverList.filter((s) => s.status === "online").length
-                  }
+                  online={onlineServers}
                   total={serverList.length}
                 />
               </div>
-              {issues.length === 0 ? (
+              {allOnline ? (
                 <p className="text-sm text-fg-muted">
                   {t("dashboard.allDevicesOnline")}
                 </p>
+              ) : issues.length === 0 ? (
+                <p className="text-sm text-fg-muted">{t("common.noData")}</p>
               ) : (
                 <ul className="flex flex-col gap-2">
                   {issues.slice(0, 3).map((camera) => (

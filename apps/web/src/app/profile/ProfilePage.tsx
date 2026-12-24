@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { LogOut } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -188,7 +189,11 @@ function SecurityCard() {
   const schema = z
     .object({
       currentPassword: z.string().min(1, t("validation.passwordRequired")),
-      newPassword: z.string().min(8, t("profile.passwordTooShort")),
+      newPassword: z
+        .string()
+        .min(12, t("profile.passwordTooShort"))
+        .max(128, t("profile.passwordTooShort"))
+        .refine((v) => v.trim().length > 0, t("profile.passwordTooShort")),
       confirmPassword: z.string().min(1, t("validation.required")),
     })
     .refine(
@@ -231,7 +236,16 @@ function SecurityCard() {
       reset();
       pushToast({ title: t("profile.passwordUpdated"), tone: "success" });
     },
-    onError: () => pushToast({ title: t("auth.networkError"), tone: "danger" }),
+    onError: (err) => {
+      const status = err instanceof AxiosError ? err.response?.status : undefined;
+      pushToast({
+        title:
+          status === 422 || status === 400
+            ? t("profile.currentPasswordIncorrect")
+            : t("auth.networkError"),
+        tone: "danger",
+      });
+    },
   });
 
   const reveal = {

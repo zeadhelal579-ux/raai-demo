@@ -1,6 +1,7 @@
 import { Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@raai/ui";
+import { AuthImage } from "./AuthImage";
 
 /** Photo thumbnail with the tag-icon tile as fallback (spec §7.6.3). */
 export function CowAvatar({
@@ -10,24 +11,24 @@ export function CowAvatar({
   src?: string;
   className?: string;
 }) {
-  if (!src) {
-    return (
-      <span
-        className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-control bg-raised text-fg-subtle",
-          className,
-        )}
-        aria-hidden="true"
-      >
-        <Tag className="size-5" />
-      </span>
-    );
-  }
+  const placeholder = (
+    <span
+      className={cn(
+        "flex size-10 shrink-0 items-center justify-center rounded-control bg-raised text-fg-subtle",
+        className,
+      )}
+      aria-hidden="true"
+    >
+      <Tag className="size-5" />
+    </span>
+  );
+  if (!src) return placeholder;
   return (
-    <img
+    <AuthImage
       src={src}
       alt=""
       loading="lazy"
+      fallback={placeholder}
       className={cn(
         "size-10 shrink-0 rounded-control bg-raised object-cover",
         className,

@@ -22,6 +22,7 @@ import { useCameras } from "../../app/data/queries";
 import { useActiveFarm } from "../../app/hooks/useActiveFarm";
 import { useDocumentTitle } from "../../app/hooks/useDocumentTitle";
 import { ActivityBar } from "../common/ActivityBar";
+import { AuthImage } from "../common/AuthImage";
 import { CowAvatar, CowTag } from "../common/CowIdentity";
 import { HealthChip } from "../common/HealthChip";
 import { TimeValue } from "../common/TimeValue";
@@ -387,11 +388,14 @@ export default function CowsPage() {
                     className="flex w-full flex-col overflow-hidden rounded-card border border-line bg-surface text-start transition-colors duration-150 ease-standard hover:bg-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {c.photoUrl ? (
-                      <img
+                      <AuthImage
                         src={c.photoUrl}
                         alt=""
                         loading="lazy"
                         className="aspect-[4/3] w-full bg-raised object-cover"
+                        fallback={
+                          <CowAvatar className="aspect-[4/3] h-auto w-full rounded-none" />
+                        }
                       />
                     ) : (
                       <CowAvatar className="aspect-[4/3] h-auto w-full rounded-none" />

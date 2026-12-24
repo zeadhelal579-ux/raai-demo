@@ -39,6 +39,7 @@ import { useDocumentTitle } from "../../app/hooks/useDocumentTitle";
 import { ACTIVITY_ORDER } from "../common/activity";
 import { ActivityBar, ActivityLegend } from "../common/ActivityBar";
 import { ActivityCell } from "../common/ActivityCell";
+import { AuthImage } from "../common/AuthImage";
 import { CowAvatar } from "../common/CowIdentity";
 import { HealthChip } from "../common/HealthChip";
 import { TimeValue } from "../common/TimeValue";
@@ -195,7 +196,7 @@ function Overview({ cow }: { cow: Cow }) {
         </div>
         {cow.photoUrl && (
           <Card className="overflow-hidden">
-            <img
+            <AuthImage
               src={cow.photoUrl}
               alt=""
               className="aspect-[4/3] w-full bg-raised object-cover"

@@ -19,6 +19,7 @@ import { apiClient } from "../../app/data/apiClient";
 import { qk } from "../../app/data/queryKeys";
 import { useCapabilities } from "../../app/hooks/useCapabilities";
 import { ActivityBar, ActivityLegend } from "../common/ActivityBar";
+import { AuthImage } from "../common/AuthImage";
 import { formatHoursMinutes } from "../common/activity";
 import { TimeValue } from "../common/TimeValue";
 import { LineTrendChart } from "../common/lazyCharts";
@@ -58,7 +59,7 @@ function Evidence({ alert }: { alert: HealthAlert }) {
         {t("alerts.evidence")}
       </h3>
       {alert.snapshotUrl && (
-        <img
+        <AuthImage
           src={alert.snapshotUrl}
           alt=""
           className="aspect-video w-full rounded-control border border-line bg-sunken object-cover"
